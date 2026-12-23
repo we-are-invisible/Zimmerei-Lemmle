@@ -613,6 +613,12 @@ legend{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)
 .stimmen-fuss .rund{color:var(--text-dunkel);border-color:var(--feld-rand)}
 .stimmen-fuss .rund:hover{color:var(--eiche)}
 /* Ohne Skript stehen alle Stimmen untereinander, mit Skript immer eine */
+/* Am Rechner stehen Zähler und Pfeile oben neben dem Zeichen, damit sie auch auf dem Laptop ohne Scrollen erreichbar sind */
+@media (min-width:961px){
+  .brett.an-js .stimmen-buehne{position:relative;padding-bottom:clamp(24px,4.4vw,64px)}
+  .brett.an-js .stimmen-fuss{position:absolute;top:clamp(24px,4.4vw,64px);right:clamp(24px,4.4vw,64px);margin:0;padding:0;border:0}
+  .brett.an-js .stimmen-fuss .zaehler{margin-right:8px}
+}
 .brett:not(.an-js) .stimmen-stapel{display:block}
 .brett:not(.an-js) .stimme+.stimme{margin-top:40px;padding-top:40px;border-top:1px solid var(--linie-dunkel)}
 .brett.an-js .stimme:not(.an){visibility:hidden}
