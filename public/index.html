@@ -5,6 +5,7 @@
 <link rel="stylesheet" href="/assets/style.css">
 <script src="/assets/menue.js" defer></script>
 <script src="/assets/start.js" defer></script>
+<script src="/assets/stimmen.js" defer></script>
 </head>
 <body>
 <header class="kopf">
@@ -222,21 +223,75 @@
   <!-- 5b · Kundenstimmen -->
   <section class="stimmen" id="stimmen" aria-labelledby="h-stimmen">
     <div class="innen">
-      <h2 class="nur-sr" id="h-stimmen">Kundenstimmen</h2>
-      <figure class="stimme-gross">
-        <div class="stimme-bild" data-bild><img src="/bilder/echt/aufstockung-4.jpg" alt="Die Aufstockung in Holz" loading="lazy" width="1500" height="844"></div>
-        <div class="stimme-text">
-          <blockquote><p>„[Kundenstimme folgt: Günter fragt gerade Bauherren an. Nur mit deren Freigabe]“</p></blockquote>
-          <figcaption><b>[Vorname, Ort]</b><span>Aufstockung in Holz</span></figcaption>
+      <div class="stimmen-kopf">
+        <h2 class="anzeige" id="h-stimmen" data-zeigen>Das schreiben <span class="leicht">meine Bauherren</span></h2>
+        <p>13 Rückmeldungen, so wie sie bei mir angekommen sind. Ich habe nur Tippfehler korrigiert.</p>
+      </div>
+      <div class="brett" id="brett">
+        <ol class="namen" id="namen" aria-label="Stimme auswählen"></ol>
+        <div class="stimmen-buehne">
+          <div class="abbund" aria-hidden="true"><svg id="abbund" focusable="false"></svg></div>
+          <div class="stimmen-stapel" aria-live="polite">
+          <figure class="stimme mittel">
+            <blockquote><p>Wir haben mit der Zimmerei Lemmle zusammen drei Projekte realisiert, u. a. die komplexe Dachsanierung eines historischen Bahnhofs. In allen baulichen Fragen, auch gewerkübergreifend, hat sich Herr Lemmle hochkompetent und umsetzungsstark gezeigt. Selbst für verrückte Kundenideen findet er Lösungen. <mark>Mit Handwerkern wie ihm macht Bauen Spaß!</mark></p></blockquote>
+            <figcaption><b>Sigrid Merz</b><span>Drei Projekte, darunter ein Bahnhofsdach</span></figcaption>
+          </figure>
+          <figure class="stimme mittel">
+            <blockquote><p>Der Zimmereibetrieb Lemmle bekommt von mir ein großes Lob und das kommt von Herzen. <mark>Bei Günter wird Handwerk noch mit viel Leidenschaft, Herzblut und hoher Qualität gelebt.</mark> Zuverlässigkeit, top Arbeit und ein tolles Miteinander stehen an erster Stelle. Wenn man Günter braucht, steht er auch mal kurzfristig auf der Matte und erledigt kleine und große Dinge im Nu. Legt man viel Wert auf Qualität, Ehrlichkeit und echtes Können, dann ist man bei Günter bei der richtigen Adresse.</p></blockquote>
+            <figcaption><b>Susanne und Lothar Kessler</b></figcaption>
+          </figure>
+          <figure class="stimme lang sehr-lang">
+            <blockquote><p>Die Zimmerei und Holzbau Günter Lemmle hat uns bei der Aufstockung und umfassenden Modernisierung unseres Einfamilienhauses von Anfang bis Ende begeistert. Von der persönlichen Beratung über die hervorragende Zusammenarbeit mit Statikern und Energieberatern bis hin zur handwerklichen Umsetzung hat alles ausgezeichnet funktioniert.</p><p>Ob Aufstockung, komplette Dacherneuerung, Einbau neuer Fenster und Haustüren, Fassadendämmung oder die Gestaltung der Fassade mit einer Holz-Stülpschalung – sämtliche Arbeiten wurden mit größter Sorgfalt, Präzision und einem außergewöhnlich hohen Qualitätsanspruch ausgeführt.</p><p>Besonders beeindruckt hat uns neben der handwerklichen Kompetenz das Bewusstsein für Nachhaltigkeit und den ökologischen Mehrwert der eingesetzten Materialien. Für unsere individuellen Wünsche und Anforderungen wurde stets die bestmögliche Lösung gefunden. Die persönliche Betreuung, die Zuverlässigkeit und die spürbare Leidenschaft für das Handwerk machen die Zimmerei Lemmle zu einem ganz besonderen Handwerksbetrieb.</p><p><mark>Wir würden unser Bauvorhaben jederzeit wieder mit der Zimmerei Lemmle realisieren</mark> und können das gesamte Team aus voller Überzeugung und von Herzen weiterempfehlen. Vielen Dank für die hervorragende Arbeit und die großartige Zusammenarbeit!</p></blockquote>
+            <figcaption><b>Familie Häuser</b><span>Aufstockung und Modernisierung</span></figcaption>
+          </figure>
+          <figure class="stimme lang">
+            <blockquote><p>Im Sommer 2026 ließen wir von der Zimmerei Günter Lemmle unser Dach sanieren und eine Photovoltaikanlage installieren.</p><p>Wir waren vom Erstkontakt über Angebot und Bauausführung rundum zufrieden. Bei Änderungswünschen während der Bauausführung stand Herr Lemmle immer beratend zur Seite und hat versucht, die Wünsche möglichst umzusetzen. Auch bei brütender Hitze wurde immer konsequent durchgearbeitet. <mark>Die Baustelle wurde stets ordentlich und sauber verlassen.</mark></p><p>Wir können die Firma Zimmerei Lemmle auf jeden Fall bestens weiterempfehlen.</p></blockquote>
+            <figcaption><b>Petra und Otto Thoma</b><span>Dach und Photovoltaik, Sommer 2026</span></figcaption>
+          </figure>
+          <figure class="stimme mittel">
+            <blockquote><p>Wir haben die Zimmerei Günter Lemmle zum ersten Mal 2020 für unseren Neubau und auch für Sanierungsarbeiten an unserem Haus beauftragt. Sowohl die Beratung und Planung im Vorfeld als auch die Durchführung auf der Baustelle liefen zuverlässig und problemlos ab. Die Zimmerei war stets erreichbar für uns und die Zusammenarbeit war freundlich und unkompliziert. <mark>Auch aktuell planen wir, sie ein weiteres Mal für ein Projekt zu beauftragen.</mark></p></blockquote>
+            <figcaption><b>Silvia und Martin Dietenberger</b><span>Neubau und Sanierung</span></figcaption>
+          </figure>
+          <figure class="stimme lang">
+            <blockquote><p>Wir sind mit der Zusammenarbeit und den ausgeführten Zimmerarbeiten rundum zufrieden. Die Firma Lemmle überzeugt durch eine unkomplizierte, zuverlässige und angenehme Zusammenarbeit. Von der Planung bis zur Umsetzung läuft alles reibungslos und professionell.</p><p>Ob Holzverschalungen, der Einbau von Dachgauben oder das Errichten kompletter Dachstühle – die Firma bietet ein breites Leistungsspektrum und überzeugt durch saubere, fachgerechte Arbeit sowie handwerkliche Qualität. <mark>Absprachen werden zuverlässig eingehalten und auch auf individuelle Wünsche wird flexibel eingegangen.</mark> Ein kompetenter und engagierter Handwerksbetrieb, den wir jederzeit gerne weiterempfehlen!</p></blockquote>
+            <figcaption><b>Architekturbüro Alexander Mohr</b><span>Gauben, Dachstühle, Verschalungen</span></figcaption>
+          </figure>
+          <figure class="stimme mittel">
+            <blockquote><p>Günter Lemmle und sein Team haben neben verschiedenen kleineren Reparaturen am Haus vor einigen Jahren auch unseren Anbau erstellt. <mark>Man spürt genau, dass er weiß, was er tut.</mark> Die Arbeiten waren immer sehr gut und von hoher Qualität. Günter, wir danken Dir für die vertrauensvolle Zusammenarbeit.</p></blockquote>
+            <figcaption><b>Heike und Lothar Pichler</b><span>Anbau und Reparaturen</span></figcaption>
+          </figure>
+          <figure class="stimme mittel">
+            <blockquote><p>Top Arbeit von Günter und seinem Team! Das Dach wurde saniert inklusive Fenstertausch – alles lief reibungslos und sauber. <mark>Die unkomplizierte Abstimmung mit Günter haben wir sehr geschätzt.</mark> Gerne wieder!</p></blockquote>
+            <figcaption><b>Franziska und Stefan Bergmüller</b><span>Dach und Fenster</span></figcaption>
+          </figure>
+          <figure class="stimme mittel">
+            <blockquote><p><mark>Top Arbeit von Anfang bis Ende!</mark> Die Beratung war ausgezeichnet, die Planung sehr professionell und die Ausführung qualitativ absolut hochwertig. Besonders positiv waren die freundliche Kommunikation sowie die schnelle Umsetzung mit einem realistischen und verlässlichen Zeitplan.</p></blockquote>
+            <figcaption><b>Susanne und Tobias Riether</b></figcaption>
+          </figure>
+          <figure class="stimme mittel">
+            <blockquote><p>Ein großes Dankeschön an die Fa. Lemmle für die Ausführung der Arbeiten. <mark>Ehrlich, sympathisch und handwerklich top.</mark> Besonders begeistert haben uns die kreativen und praktischen Ideen, die Herr Lemmle mit eingebracht hat – man merkt, dass er mit Erfahrung und Herzblut bei der Sache ist. Absolut empfehlenswert!</p></blockquote>
+            <figcaption><b>Karin und Matthias Feierabend</b></figcaption>
+          </figure>
+          <figure class="stimme kurz">
+            <blockquote><p><mark>Von der Beratung bis zur Umsetzung hat alles einwandfrei geklappt</mark>, Änderungswünsche wurden problemlos erfüllt, top und ein herzliches Dankeschön.</p></blockquote>
+            <figcaption><b>Familie Peter Schellinger</b></figcaption>
+          </figure>
+          <figure class="stimme kurz">
+            <blockquote><p>Schnelle, saubere und kompetente Arbeit. <mark>Unsere Idee wurde so umgesetzt, wie wir uns das vorgestellt haben</mark>, und würden uns jederzeit wieder für diesen Betrieb entscheiden.</p></blockquote>
+            <figcaption><b>Irene und Michael Rombach</b></figcaption>
+          </figure>
+          <figure class="stimme mittel">
+            <blockquote><p>Familie Mielke war begeistert über die schnelle und korrekte Arbeitsausführung, <mark>die freundlichen und informativen Vorgespräche</mark>. Bei Fragen unsererseits hatten Sie immer ein offenes Ohr. Wir würden Sie und Ihr Team jederzeit empfehlen.</p></blockquote>
+            <figcaption><b>Familie Mielke</b></figcaption>
+          </figure>
+          </div>
+          <div class="stimmen-fuss">
+            <span class="zaehler"><b id="s-akt">1</b> / 13</span>
+            <button class="rund" id="s-zurueck" type="button" aria-label="Vorherige Stimme"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M16 9H3M8 4 3 9l5 5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+            <button class="rund" id="s-weiter" type="button" aria-label="Nächste Stimme"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 9h13M10 4l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+          </div>
         </div>
-      </figure>
-      <figure class="stimme-klein">
-        <div class="stimme-bild" data-bild><img src="/bilder/echt/carport-2.jpg" alt="Carport aus Holz" loading="lazy" width="1500" height="1125"></div>
-        <div class="stimme-text">
-          <blockquote><p>„[Zweite Kundenstimme folgt, mit Freigabe]“</p></blockquote>
-          <figcaption><b>[Vorname, Ort]</b><span>Carport</span></figcaption>
-        </div>
-      </figure>
+      </div>
     </div>
   </section>
 

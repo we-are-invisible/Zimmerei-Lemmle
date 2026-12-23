@@ -339,7 +339,6 @@ a{color:inherit}
 .ueber h2 .leicht{color:var(--laerche-tief)}
 .ueber p{margin:0 0 18px;max-width:52ch}
 .ueber .zitat{font-size:22px;line-height:1.45;border-left:3px solid var(--laerche);padding-left:22px;margin:30px 0}
-.stimme{margin-top:30px;padding:20px 22px;border:1px dashed #bdb5a8;border-radius:var(--r);font-family:var(--f-display);font-size:14.5px;color:var(--text-dunkel-2);max-width:52ch}
 @media (max-width:900px){.ueber{padding-block:80px}.ueber-raster{grid-template-columns:1fr;gap:48px}.portrait{max-width:420px}.portrait .stempel{right:-8px}}
 
 /* 6 · Anfrage, dunkel */
@@ -575,18 +574,68 @@ legend{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)
 
 /* Kundenstimmen und Fragen */
 .nur-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.stimmen{padding-block:120px;display:block}
-.stimmen figure{margin:0;display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:56px;align-items:center}
-.stimme-klein{margin-top:88px!important;grid-template-columns:minmax(0,5fr) minmax(0,3fr)!important;max-width:880px;margin-left:auto!important}
-.stimme-klein .stimme-bild{order:2}
-.stimme-bild{overflow:hidden;border-radius:var(--r);aspect-ratio:4/3}
-.stimme-bild img{width:100%;height:100%;object-fit:cover}
-.stimmen blockquote{margin:0}
-.stimmen blockquote p{margin:0;font-size:clamp(24px,2.6vw,36px);line-height:1.3;color:var(--text-hell)}
-.stimme-klein blockquote p{font-size:clamp(20px,1.9vw,26px)}
-.stimmen figcaption{margin-top:24px;font-family:var(--f-display);font-size:15px;display:flex;flex-direction:column;gap:2px}
-.stimmen figcaption b{color:var(--laerche)}
-.stimmen figcaption span{color:var(--text-hell-2)}
+.stimmen{padding-block:120px}
+.stimmen-kopf{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:20px 56px;margin-bottom:56px}
+.stimmen-kopf h2{font-size:clamp(34px,4.6vw,60px)}
+.stimmen-kopf h2 .leicht{color:var(--laerche)}
+.stimmen-kopf p{margin:0;max-width:34ch;color:var(--text-hell-2)}
+.brett{display:grid;grid-template-columns:minmax(0,1fr);background:var(--brett);color:var(--text-dunkel);border-radius:var(--r);overflow:hidden}
+.namen{display:none;list-style:none;margin:0;padding:12px;border-right:1px solid var(--linie-dunkel);align-content:start}
+.namen button{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:center;width:100%;min-height:44px;padding:8px 12px;text-align:left;border:0;border-radius:var(--r);background:none;color:var(--text-dunkel);font-family:var(--f-display);font-size:14.5px;line-height:1.3;cursor:pointer;transition:background-color .3s,color .3s}
+.namen button i{font-style:normal;font-weight:700;font-stretch:112%;font-size:12px;letter-spacing:.06em;color:var(--laerche-tief);transition:color .3s}
+.namen button:hover{background:var(--kalk)}
+.namen button[aria-current="true"]{background:var(--eiche);color:var(--text-hell)}
+.namen button[aria-current="true"] i{color:var(--laerche-hell)}
+.namen button:focus-visible{outline-color:var(--laerche-tief);outline-offset:-2px}
+.stimmen-buehne{display:flex;flex-direction:column;min-width:0;padding:clamp(24px,4.4vw,64px);padding-bottom:28px}
+.stimmen-stapel{display:grid;flex:1;align-content:start}
+.stimme{grid-area:1/1;margin:0;min-width:0;display:flex;flex-direction:column;justify-content:flex-start}
+.stimmen blockquote{margin:0;max-width:68ch}
+@media (min-width:1100px){.brett.an-js .stimme.sehr-lang blockquote{max-width:none;columns:2;column-gap:44px}}
+.stimmen blockquote p{margin:0 0 .8em}
+.stimme.kurz blockquote p{font-size:clamp(24px,2.7vw,38px);line-height:1.34;max-width:26ch}
+.stimme.mittel blockquote p{font-size:clamp(19px,1.9vw,26px);line-height:1.55;max-width:50ch}
+.stimme.lang blockquote p{font-size:17.5px;line-height:1.65}
+.stimmen blockquote p:first-child::before{content:"„";margin-left:-.45em}
+.stimmen blockquote p:last-child::after{content:"“"}
+.stimmen blockquote p:last-child{margin-bottom:0}
+/* Kernsatz: ein Strich wie mit dem Zimmermannsbleistift, Zeile für Zeile */
+.stimmen mark{color:inherit;background:linear-gradient(var(--laerche),var(--laerche)) 0 96%/100% .16em no-repeat;-webkit-box-decoration-break:slice;box-decoration-break:slice}
+.stimmen figcaption{margin-top:28px;font-family:var(--f-display);display:flex;flex-direction:column;gap:2px}
+.stimmen figcaption b{font-stretch:112%;font-weight:700;font-size:17px}
+.stimmen figcaption span{font-size:14px;color:var(--text-dunkel-2)}
+.abbund{display:none;height:40px;margin-bottom:28px;color:var(--laerche-tief)}
+.abbund svg{display:block;height:40px;overflow:visible}
+.abbund path{fill:none;stroke:currentColor;stroke-width:5;stroke-linecap:butt}
+.stimmen-fuss{display:none;align-items:center;justify-content:flex-end;gap:12px;margin-top:28px;padding-top:20px;border-top:1px solid var(--linie-dunkel)}
+.stimmen-fuss .zaehler{margin-right:auto;text-align:left;color:var(--text-dunkel-2)}
+.stimmen-fuss .zaehler b{color:var(--text-dunkel)}
+.stimmen-fuss .rund{color:var(--text-dunkel);border-color:var(--feld-rand)}
+.stimmen-fuss .rund:hover{color:var(--eiche)}
+/* Ohne Skript stehen alle Stimmen untereinander, mit Skript immer eine */
+.brett:not(.an-js) .stimmen-stapel{display:block}
+.brett:not(.an-js) .stimme+.stimme{margin-top:40px;padding-top:40px;border-top:1px solid var(--linie-dunkel)}
+.brett.an-js .stimme:not(.an){visibility:hidden}
+.brett.an-js .abbund{display:block}
+.brett.an-js .stimmen-fuss{display:flex}
+@media (min-width:961px){
+  .brett.an-js{grid-template-columns:minmax(290px,4fr) minmax(0,9fr)}
+  .brett.an-js .namen{display:grid;gap:2px}
+}
+@media (max-width:960px){
+  .brett.an-js .stimme:not(.an){display:none}
+  .brett.an-js .stimme.kurz{min-height:12em}
+}
+@media (prefers-reduced-motion:no-preference){
+  .brett.an-js.gesehen .stimme.an blockquote{animation:hobelzug .9s var(--zug) both}
+  .brett.an-js.gesehen .stimme.an figcaption{animation:auf .6s .55s var(--weich) both}
+  .brett.an-js.gesehen .stimme.an mark{animation:strich 1.3s .8s var(--weich) both}
+  .brett.an-js.gesehen .abbund path{stroke-dasharray:60;animation:kerbe .45s var(--weich) both}
+  .brett.an-js:not(.gesehen) .stimme.an{opacity:0}
+}
+@keyframes hobelzug{from{clip-path:inset(-8px 100% -8px -1em)}to{clip-path:inset(-8px -1em -8px -1em)}}
+@keyframes strich{from{background-size:0% .16em}to{background-size:100% .16em}}
+@keyframes kerbe{from{stroke-dashoffset:60}to{stroke-dashoffset:0}}
 .fragen{padding-block:120px}
 .fragen-raster{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:72px;align-items:start}
 .fragen h2{font-size:clamp(34px,4.2vw,56px);margin-bottom:24px}
@@ -602,7 +651,7 @@ legend{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)
 .fragen details p{margin:0 0 26px;max-width:60ch}
 .fragen details p.platzhalter{display:inline-block}
 .ueber .nachweise{margin-top:26px;display:inline-block}
-@media (max-width:900px){.stimmen,.fragen{padding-block:80px}.stimmen figure,.stimme-klein{grid-template-columns:1fr!important;gap:28px}.stimme-klein{margin-top:64px!important}.stimme-klein .stimme-bild{order:0}.fragen-raster{grid-template-columns:1fr;gap:36px}}
+@media (max-width:900px){.stimmen,.fragen{padding-block:80px}.fragen-raster{grid-template-columns:1fr;gap:36px}}
 /*BS-CSS*/
 /* ===== Baustellen-Seite ===== */
 .bs-kopf{padding-block:36px 84px}
